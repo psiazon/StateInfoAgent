@@ -281,7 +281,23 @@ async def get_tools():
 async def chat(request: ChatRequest):
     try:
         thread_id = request.thread_id or str(uuid.uuid4())
-        config = {"configurable": {"thread_id": thread_id}, "recursion_limit": settings.agent_max_steps}
+        #config = {"configurable": {"thread_id": thread_id}, "recursion_limit": settings.agent_max_steps}
+
+        config = {
+            "configurable": {
+                "thread_id": thread_id
+            },
+            "metadata": {
+                "thread_id": thread_id,
+                "environment": os.getenv("APP_ENVIRONMENT", "development"),
+                "application": "StateInfoAgent"
+            },
+            "tags": [
+                "stateinfo",
+                "langgraph"
+            ]
+        }
+                
         prior_state = await app.state.agent.aget_state(config)
         prior_count = len(prior_state.values.get("messages", [])) if prior_state.values else 0
 
