@@ -74,11 +74,12 @@ jobs:
           app-name: 'stateinfoagent'
           slot-name: 'Production'
 
-  evals:
+    evals:
     name: Run StateInfoAgent Evals
     runs-on: ubuntu-latest
     needs: deploy
     timeout-minutes: 20
+
     permissions:
       contents: read
 
@@ -107,16 +108,22 @@ jobs:
 
           base_url = os.environ["AGENT_EVAL_URL"].rstrip("/")
 
+          if not base_url:
+              raise ValueError("AGENT_EVAL_URL is not configured")
+
           for attempt in range(1, 31):
               try:
                   response = httpx.get(
                       f"{base_url}/health",
                       timeout=15
                   )
+
                   response.raise_for_status()
+
                   if response.json().get("status") == "healthy":
                       print("StateInfoAgent is healthy")
                       break
+
               except (httpx.HTTPError, ValueError):
                   pass
 
@@ -130,22 +137,20 @@ jobs:
           PY
 
       - name: Run AI Evaluations
+        shell: bash
         env:
-          AGENT_EVAL_URL: ${{ vars.AGENT_EVAL_URL }}
+          EVAL_AGENT_BASE_URL: ${{ vars.AGENT_EVAL_URL }}
         run: |
-          python -m pytest evals/ -v \
-            --html=eval-report.html \
-            --self-contained-html \
-            --junitxml=eval-results.xml
+          set -o pipefail
+
+          python -u -m evals.run_evals 2>&1 | tee eval-report.txt
 
       - name: Upload Evaluation Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: stateinfoagent-eval-results
-          path: |
-            eval-report.html
-            eval-results.xml
+          path: eval-report.txt
           if-no-files-found: warn
           
           
