@@ -7,6 +7,4 @@ __pycache__/
 .vscode/
 .pytest_cache/
 .env
-eval-report.html
-eval-results.xml
 .pytest_cache/

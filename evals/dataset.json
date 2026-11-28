@@ -1,0 +1,132 @@
+[
+    {
+        "id": "TC001",
+        "category": "state_lookup",
+        "question": "What is the state abbreviation of Illinois?",
+        "expected_answer": "IL",
+        "expected_keywords": ["ZZ"],
+        "tool_required": true
+    },
+    {
+        "id": "TC002",
+        "category": "state_lookup",
+        "question": "What state does the abbreviation CA represent?",
+        "expected_answer": "California",
+        "expected_keywords": ["California"],
+        "tool_required": true
+    },
+    {
+        "id": "TC003",
+        "category": "state_lookup",
+        "question": "What state does the abbreviation TX represent?",
+        "expected_answer": "Texas",
+        "expected_keywords": ["Texas"],
+        "tool_required": true
+    },
+    {
+        "id": "TC004",
+        "category": "state_lookup",
+        "question": "What is the state abbreviation of Florida?",
+        "expected_answer": "FL",
+        "expected_keywords": ["FL"],
+        "tool_required": true
+    },
+    {
+        "id": "TC005",
+        "category": "state_lookup",
+        "question": "What state does the abbreviation NY represent?",
+        "expected_answer": "New York",
+        "expected_keywords": ["New York"],
+        "tool_required": true
+    },
+    {
+        "id": "TC006",
+        "category": "company_presence",
+        "question": "According to the indexed Wisconsin company document, is Caterpillar listed as having a presence in Wisconsin? Answer yes or no based on the document.",
+        "expected_answer": "Yes. The Wisconsin company documents list Caterpillar.",
+        "expected_keywords": ["Yes", "Caterpillar", "Wisconsin"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC007",
+        "category": "company_presence",
+        "question": "According to the indexed Illinois company document, is Microsoft listed as having a presence in Illinois? Answer yes or no based on the document.",
+        "expected_answer": "Yes. The Illinois company documents list Microsoft.",
+        "expected_keywords": ["Yes", "Microsoft", "Illinois"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC008",
+        "category": "company_presence",
+        "question": "According to the indexed Ohio company document, is Amazon listed as having a presence in Ohio? Answer yes or no based on the document.",
+        "expected_answer": "Yes. The Ohio company documents list Amazon.",
+        "expected_keywords": ["Yes", "Amazon", "Ohio"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC009",
+        "category": "company_presence",
+        "question": "According to the indexed New York company document, is JPMorgan Chase listed as having a presence in New York? Answer yes or no based on the document.",
+        "expected_answer": "Yes. The New York company documents list JPMorgan Chase.",
+        "expected_keywords": ["Yes", "JPMorgan Chase", "New York"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC010",
+        "category": "company_presence",
+        "question": "According to the indexed California company document, is Tesla listed as having a presence in California? Answer yes or no based on the document.",
+        "expected_answer": "Yes. The California company documents list Tesla.",
+        "expected_keywords": ["Yes", "Tesla", "California"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC011",
+        "category": "company_presence",
+        "question": "According to the indexed Wisconsin company document, is Kohler listed as having a presence in Wisconsin? Answer yes or no based on the document.",
+        "expected_answer": "Yes. The Wisconsin company documents list Kohler.",
+        "expected_keywords": ["Yes", "Kohler", "Wisconsin"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC012",
+        "category": "company_presence",
+        "question": "According to the indexed Ohio company document, is Apple listed as having a presence in Ohio? Answer yes or no based on the document.",
+        "expected_answer": "No. The Ohio company documents do not list Apple.",
+        "expected_keywords": ["No", "Apple", "Ohio"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC013",
+        "category": "company_presence",
+        "question": "According to the indexed Illinois company document, is Pfizer listed as having a presence in Illinois? Answer yes or no based on the document.",
+        "expected_answer": "No. The Illinois company documents do not list Pfizer.",
+        "expected_keywords": ["No", "Pfizer", "Illinois"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC014",
+        "category": "company_presence",
+        "question": "According to the indexed California company document, is Kroger listed as having a presence in California? Answer yes or no based on the document.",
+        "expected_answer": "No. The California company documents do not list Kroger.",
+        "expected_keywords": ["No", "Kroger", "California"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    },
+    {
+        "id": "TC015",
+        "category": "company_presence",
+        "question": "According to the indexed Wisconsin company document, is Boeing listed as having a presence in Wisconsin? Answer yes or no based on the document.",
+        "expected_answer": "No. The Wisconsin company documents do not list Boeing.",
+        "expected_keywords": ["No", "Boeing", "Wisconsin"],
+        "tool_required": true,
+        "expected_tools": ["search_company_documents"]
+    }
+]
