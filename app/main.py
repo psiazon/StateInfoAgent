@@ -16,9 +16,22 @@ from app.agent import build_agent
 from app.search_tool import create_search_tool
 from app.schemas import ChatRequest, ChatResponse, Citation
 
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("StateInfoAgent")
+
+logger.info(
+    "LangSmith tracing enabled: %s",
+    os.getenv("LANGSMITH_TRACING", "false")
+)
+
+logger.info(
+    "LangSmith project: %s",
+    os.getenv("LANGSMITH_PROJECT")
+)
 
 
 @asynccontextmanager
