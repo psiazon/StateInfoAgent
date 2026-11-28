@@ -74,7 +74,7 @@ jobs:
           app-name: 'stateinfoagent'
           slot-name: 'Production'
 
-    evals:
+  evals:
     name: Run StateInfoAgent Evals
     runs-on: ubuntu-latest
     needs: deploy
