@@ -6,23 +6,6 @@ from evals.config import MAX_LATENCY_SECONDS
 def evaluate_correctness(
     actual_answer: str,
     expected_keywords: list[str]
-) -> bool:
-
-    if not actual_answer or not expected_keywords:
-        return False
-
-    return all(
-        re.search(
-            rf"\b{re.escape(keyword)}\b",
-            actual_answer,
-            re.IGNORECASE
-        ) is not None
-        for keyword in expected_keywords
-    )
-
-def evaluate_correctness(
-    actual_answer: str,
-    expected_keywords: list[str]
 ) -> dict:
 
     if not expected_keywords:
@@ -76,7 +59,11 @@ def evaluate_tool_usage(
 
     tool_names = sorted(set(tools_used))
     expected_tool_names = sorted(set(expected_tools or []))
-    missing_tools = sorted(set(expected_tool_names) - set(tool_names))
+
+    missing_tools = sorted(
+        set(expected_tool_names) - set(tool_names)
+    )
+
     passed = (
         (bool(tool_names) if required else not tool_names)
         and not missing_tools

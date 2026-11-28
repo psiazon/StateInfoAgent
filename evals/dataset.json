@@ -4,7 +4,7 @@
         "category": "state_lookup",
         "question": "What is the state abbreviation of Illinois?",
         "expected_answer": "IL",
-        "expected_keywords": ["ZZ"],
+        "expected_keywords": ["IL"],
         "tool_required": true
     },
     {
