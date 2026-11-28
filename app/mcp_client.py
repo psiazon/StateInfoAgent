@@ -2,7 +2,12 @@
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 from app.config import settings
+from langsmith import traceable
 
+@traceable(
+    name="MCP Tool Execution",
+    run_type="tool"
+)
 
 def create_mcp_client():
     config = {

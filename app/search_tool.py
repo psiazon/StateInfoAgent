@@ -7,11 +7,15 @@ from azure.identity import DefaultAzureCredential
 from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizableTextQuery
 from langchain_core.tools import tool
-
+from langsmith import traceable
 from app.config import settings
 
 logger = logging.getLogger("StateInfoAgent.Search")
 
+@traceable(
+    name="Azure AI Search - Hybrid Retrieval",
+    run_type="retriever"
+)
 
 def create_search_tool():
     """Create a hybrid retrieval tool using Azure AI Search."""
