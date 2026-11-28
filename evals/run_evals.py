@@ -23,9 +23,23 @@ def load_dataset():
 
     return dataset
 
+def warm_up_agent():
+
+    print("\nWarming up StateInfoAgent...")
+
+    result = invoke_agent(
+        "What is the state abbreviation of Illinois?"
+    )
+
+    print(
+        f"Warm-up completed in "
+        f"{result['latency_seconds']:.2f}s"
+    )
 
 def run_evaluations():
 
+    warm_up_agent()
+    
     dataset = load_dataset()
 
     total_tests = len(dataset)
