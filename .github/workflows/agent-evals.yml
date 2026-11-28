@@ -38,10 +38,7 @@ jobs:
         env:
           AGENT_EVAL_URL: ${{ vars.AGENT_EVAL_URL }}
         run: |
-          python -m pytest evals/ -v \
-            --html=eval-report.html \
-            --self-contained-html \
-            --junitxml=eval-results.xml
+         python -m evals.run_evals
 
       - name: Upload evaluation reports
         if: always()
