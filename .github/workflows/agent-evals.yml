@@ -44,8 +44,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: stateinfoagent-eval-results
-          path: |
-            eval-report.html
-            eval-results.xml
-          if-no-files-found: warn
+          name: evaluation-reports
+          path: evals/reports/
